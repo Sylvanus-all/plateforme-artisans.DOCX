@@ -485,8 +485,22 @@
     @stack('styles')
 
 
-@PwaHead
+    <!-- Tes autres balises -->
 
+    <!-- Configuration PWA -->
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192x192.png') }}">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker enregistré avec succès !', reg))
+                    .catch(err => console.log('Échec de l\'enregistrement du Service Worker', err));
+            });
+        }
+    </script>
 
 
 
@@ -495,8 +509,9 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
 <a href="{{ route('accueil') }}" class="brand">
-    <img src="{{ asset('images/logooo.png') }}" alt="MadinLocal" class="logo-img">
+    <img src="{{ asset('images/icons/icon-192x192.png,') }}" alt="MadinLocal" class="logo-img">
 </a>
+
 
         @auth
             {{-- ===== UTILISATEUR CONNECTÉ ===== --}}
